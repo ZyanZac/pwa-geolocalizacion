@@ -1,0 +1,38 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, system-ui, sans-serif;
+    background: #f8fafc;
+    color: #0f172a
+}
+
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1rem;
+    padding-top: max(1rem, env(safe-area-inset-top))
+}
+
+button {
+    background: #0d9488;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: .8rem 1.2rem;
+    font-size: 1rem;
+    min-height: 44px
+}
+
+button:disabled {
+    opacity: .6
+}
+
+#mapa {
+    height: 60vh;
+    min-height: 320px;
+    margin-top: 1rem;
+    border-radius: 12px
+}
