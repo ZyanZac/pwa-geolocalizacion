@@ -40,3 +40,26 @@ btn.addEventListener('click', () => {
         OPCIONES
     );
 });
+
+let watchId = null;
+const DESTINO = { lat: 20.2772, lng: -97.9580, radio: 30 };
+function metros(a, b, c, d) {
+    const R = 6371000, r = x => x * Math.PI / 180;
+    const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+}
+function avisar() {
+    if ('vibrate' in navigator) navigator.vibrate([200, 100, 200]);
+    else estadoEl.textContent = 'Llegaste al destino (vibración no soportada en este dispositivo).';
+}
+function alternarSeguimiento() {
+    if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; estadoEl.textContent = 'Seguimiento detenido.'; return; }
+    watchId = navigator.geolocation.watchPosition(
+        ({ coords }) => {
+            mostrar(coords.latitude, coords.longitude);
+            if (metros(coords.latitude, coords.longitude, DESTINO.lat, DESTINO.lng) <= DESTINO.radio) avisar();
+        },
+        err => { estadoEl.textContent = MENSAJES[err.code] || 'Error desconocido.'; },
+        OPCIONES
+    );
+}
